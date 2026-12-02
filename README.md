@@ -22,16 +22,19 @@ We hope you find these notebooks valuable for your learning journey in prompt en
 
 ## Running the notebooks locally
 
-Open the notebooks in Jupyter. The API examples require `openai` and
-`python-dotenv`. They read `OPENAI_API_KEY` from your environment or a local
-`.env` file. Keep the key out of notebook cells and
-version control. The Transforming notebook also uses `redlines`, and the Chat
-Format notebook uses `panel` for the chatbot interface.
+Install JupyterLab and the notebook dependencies in your Python environment.
 
-The July 2023 examples call `openai.ChatCompletion.create()`, which was
-removed in version 1.0 of the OpenAI Python SDK. To run them with a current SDK,
-create an `OpenAI()` client after loading the environment, call
-`client.chat.completions.create()`, and read the response text from
-`response.choices[0].message.content`. The
-[OpenAI Python SDK migration guide](https://github.com/openai/openai-python/discussions/742)
-shows both changes.
+```shell
+python -m pip install jupyterlab "openai>=1" python-dotenv redlines "panel>=1"
+```
+
+Set `OPENAI_API_KEY` in that environment or in a local `.env` file beside
+the notebooks. Keep the key out of notebook cells and version control.
+
+Start JupyterLab from this directory with `python -m jupyterlab`, select the
+**Python 3** kernel, and run each notebook from its setup cell. Live runs use
+your OpenAI API account. The notebooks default to `gpt-4.1-mini`. To use a
+different model, set `OPENAI_MODEL` before running the setup cell. Choose a
+model available to your project that supports Chat Completions and the
+`temperature` parameter used in the examples. The saved outputs are from
+the original lessons, so new responses may differ.
